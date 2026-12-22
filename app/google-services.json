@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "465014987021",
+    "project_id": "um-floodwatch",
+    "storage_bucket": "um-floodwatch.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:465014987021:android:c5665a0c6482a21195f844",
+        "android_client_info": {
+          "package_name": "com.um.floodwatch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDilwHoZ7zWMmRb0ywZ4LnNIzGrWzAEYoU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
