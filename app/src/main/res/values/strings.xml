@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">UMFloodWatch</string>
+
+    <!-- Your branch (HEAD) strings -->
     <string name="flood_incident_details">Flood Incident Details</string>
     <string name="flood_photo">Flood photo</string>
     <string name="severity">Severity: --</string>
@@ -11,4 +13,10 @@
     <string name="description">Description</string>
     <string name="no_description_provided">No description provided.</string>
     <string name="back_to_map">Back to Map</string>
+
+    <!-- Teammate's branch (main) strings -->
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_report">Report</string>
+    <string name="nav_alerts">Alerts</string>
 </resources>
