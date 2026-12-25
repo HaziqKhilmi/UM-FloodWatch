@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">UMFloodWatch</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_report">Report</string>
+    <string name="nav_alerts">Alerts</string>
 </resources>
