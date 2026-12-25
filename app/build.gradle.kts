@@ -44,6 +44,8 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
 
+    implementation("com.google.android.gms:play-services-maps:20.1.0")
+
 // Firebase products for UM FloodWatch (no version numbers needed)
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
