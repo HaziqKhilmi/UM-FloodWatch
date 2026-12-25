@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">UMFloodWatch</string>
+    <string name="report_flood_header_title">Report Flood &amp; AI Assessment</string>
+    <string name="step_1_of_2">Step 1 of 2</string>
+    <string name="flood_photo_preview_desc">Flood Photo Preview</string>
+    <string name="btn_take_photo">Take Photo</string>
+    <string name="btn_choose_gallery">Choose Gallery</string>
+    <string name="hint_location">Location</string>
+    <string name="sample_location">Kompleks Perdanasiswa Car Park</string>
+    <string name="btn_use_gps">Use My GPS Location</string>
+    <string name="hint_user_severity">User Severity</string>
+    <string name="sample_user_severity">Moderate visible flooding</string>
+    <string name="hint_description">Description</string>
+    <string name="sample_description">Water covering ankle-deep curb along main exit&#8230;</string>
+    <string name="ai_estimate_title">AI Image Estimate (Decision Support Only):</string>
+    <string name="ai_confidence_badge">MODERATE (82% confidence)</string>
+    <string name="ai_caveat_text">Caveat: Estimate based on visible image cues only. Final severity and public alert verification are performed by an authorised administrator.</string>
+    <string name="btn_submit_report">Submit Report (Status: Pending)</string>
 </resources>
