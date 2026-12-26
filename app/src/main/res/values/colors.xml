@@ -19,4 +19,14 @@
     <color name="background">#F5F7FA</color>
     <color name="text_primary">#1F2933</color>
     <color name="text_secondary">#5F6B7A</color>
+
+    <!-- New report screen colors -->
+    <color name="secondary_blue">#2878B5</color>
+    <color name="amber_light">#FEF3C7</color>
+    <color name="amber_text">#92400E</color>
+    <color name="gray_light">#F8FAFC</color>
+    <color name="gray_border">#CBD5E1</color>
+    <color name="gray_text">#64748B</color>
+    <color name="ai_box_bg">#F0F7FF</color>
+    <color name="ai_box_border">#2878B5</color>
 </resources>

@@ -3,7 +3,6 @@ plugins {
     id("com.google.gms.google-services")
 }
 
-
 android {
     namespace = "com.um.floodwatch"
     compileSdk {
@@ -42,11 +41,12 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
-    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
 
     implementation("com.google.android.gms:play-services-maps:20.1.0")
 
-// Firebase products for UM FloodWatch (no version numbers needed)
+    // Firebase products for UM FloodWatch (no version numbers needed)
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-messaging")
