@@ -4,7 +4,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.widget.ImageView;
 import android.widget.TextView;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import org.json.JSONObject;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -33,12 +37,26 @@ public class HomeFragment extends Fragment {
             BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
             nav.setSelectedItemId(R.id.nav_report);
         });
-        view.findViewById(R.id.logout_button).setOnClickListener(v -> {
-            // FW-07: also sign out of Firebase
-            Intent intent = new Intent(requireContext(), LoginActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
+        view.findViewById(R.id.account_button).setOnClickListener(v ->
+                new MaterialAlertDialogBuilder(requireContext())
+                        .setTitle("Account")
+                        .setMessage("Your profile will appear here after login is connected.")
+                        .setNegativeButton("Close", null)
+                        .setPositiveButton("Log out", (dialog, which) -> {
+                            // FW-07: also sign out of Firebase
+                            Intent intent = new Intent(requireContext(), LoginActivity.class);
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                        })
+                        .show());
+
+        // Let the photo run behind the status bar, but keep the content below it
+        View scroll = view.findViewById(R.id.home_scroll);
+        ViewCompat.setOnApplyWindowInsetsListener(scroll, (s, insets) -> {
+            s.setPadding(0, insets.getInsets(WindowInsetsCompat.Type.systemBars()).top, 0, 0);
+            return insets;
         });
+        ViewCompat.requestApplyInsets(scroll);
     }
 
     // FW-09: UM campus weather from Open-Meteo (no API key needed)
@@ -71,16 +89,19 @@ public class HomeFragment extends Fragment {
             JSONObject hourly = json.getJSONObject("hourly");
             int code = now.getInt("weather_code");
             setText(view, R.id.temp, Math.round(now.getDouble("temperature_2m")) + "°C");
-            setText(view, R.id.condition, icon(code) + " " + label(code));
-            setText(view, R.id.details, "☂ Rain: " + hourly.getJSONArray("precipitation_probability").getInt(0)
-                    + "%   💨 " + Math.round(now.getDouble("wind_speed_10m")) + " km/h   💧 "
-                    + now.getInt("relative_humidity_2m") + "%");
-            int[] ids = {R.id.h0, R.id.h1, R.id.h2, R.id.h3};
-            for (int i = 0; i < ids.length; i++) {
+            setText(view, R.id.condition, label(code));
+            setIcon(view, R.id.big_icon, code);
+            setText(view, R.id.rain, hourly.getJSONArray("precipitation_probability").getInt(0) + "%");
+            setText(view, R.id.wind, Math.round(now.getDouble("wind_speed_10m")) + " km/h");
+            setText(view, R.id.humidity, now.getInt("relative_humidity_2m") + "%");
+            int[] times = {R.id.t0, R.id.t1, R.id.t2, R.id.t3};
+            int[] icons = {R.id.c0, R.id.c1, R.id.c2, R.id.c3};
+            int[] temps = {R.id.h0, R.id.h1, R.id.h2, R.id.h3};
+            for (int i = 0; i < times.length; i++) {
                 String time = hourly.getJSONArray("time").getString(i).substring(11, 16);
-                setText(view, ids[i], (i == 0 ? "Now" : time) + "\n"
-                        + icon(hourly.getJSONArray("weather_code").getInt(i)) + "\n"
-                        + Math.round(hourly.getJSONArray("temperature_2m").getDouble(i)) + "°");
+                setText(view, times[i], i == 0 ? "Now" : time);
+                setIcon(view, icons[i], hourly.getJSONArray("weather_code").getInt(i));
+                setText(view, temps[i], Math.round(hourly.getJSONArray("temperature_2m").getDouble(i)) + "°");
             }
         } catch (Exception e) {
             setText(view, R.id.condition, "Weather unavailable");
@@ -91,11 +112,10 @@ public class HomeFragment extends Fragment {
         ((TextView) view.findViewById(id)).setText(value);
     }
 
-    private static String icon(int code) {
-        if (code >= 95) return "⛈️";
-        if (code >= 51) return "🌧️";
-        if (code >= 2) return "☁️";
-        return "☀️";
+    private static void setIcon(View view, int id, int code) {
+        int icon = code >= 51 ? R.drawable.ic_w_rain
+                : code >= 2 ? R.drawable.ic_w_cloud : R.drawable.ic_w_sun;
+        ((ImageView) view.findViewById(id)).setImageResource(icon);
     }
 
     private static String label(int code) {

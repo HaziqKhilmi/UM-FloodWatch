@@ -24,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
         // The bottom bar handles its own bottom inset.
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(bars.left, bars.top, bars.right, 0);
+            v.setPadding(bars.left, 0, bars.right, 0);
             return insets;
         });
 

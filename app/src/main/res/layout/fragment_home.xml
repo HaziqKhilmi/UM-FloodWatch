@@ -3,79 +3,93 @@
     android:layout_width="match_parent" android:layout_height="match_parent">
 <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
     android:src="@drawable/bg_home" android:scaleType="centerCrop" android:importantForAccessibility="no" />
-<ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:orientation="vertical" android:padding="18dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:gravity="center_vertical">
-<ImageView android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/logo_drop"
-    android:contentDescription="@string/app_name" />
-<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-    android:layout_marginStart="12dp" android:orientation="vertical">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="UM FloodWatch" android:textSize="20sp" android:textColor="#FFFFFF" android:textStyle="bold" />
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="📍 Universiti Malaya, KL" android:textSize="13sp" android:textColor="#C5D3E6" />
+<ScrollView android:id="@+id/home_scroll" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="false">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical">
+<ImageView android:layout_width="52dp" android:layout_height="52dp" android:src="@drawable/logo_drop" android:importantForAccessibility="no" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UM FLOODWATCH" android:textSize="7sp" android:textColor="#FFFFFF" android:textStyle="bold" />
 </LinearLayout>
-<ImageButton android:id="@+id/bell_button" android:layout_width="48dp" android:layout_height="48dp"
-    android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_alerts"
-    android:tint="#FFFFFF" android:contentDescription="@string/nav_alerts" />
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UM FloodWatch" android:textSize="21sp" android:textColor="#FFFFFF" android:textStyle="bold" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
+<ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_pin" android:importantForAccessibility="no" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Universiti Malaya, KL" android:textSize="13sp" android:textColor="#D5E0EF" android:layout_marginStart="4dp" />
+</LinearLayout>
+</LinearLayout>
+<ImageButton android:id="@+id/bell_button" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="8dp"
+    android:background="@drawable/bg_circle" android:src="@drawable/ic_alerts" android:contentDescription="Alerts" app:tint="#FFFFFF" />
+<ImageButton android:id="@+id/account_button" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="8dp"
+    android:background="@drawable/bg_circle" android:src="@drawable/ic_person" android:contentDescription="Account" app:tint="#FFFFFF" />
 </LinearLayout>
 <com.google.android.material.button.MaterialButton android:id="@+id/report_button"
-    android:layout_width="match_parent" android:layout_height="68dp" android:layout_marginTop="16dp"
-    android:backgroundTint="#DC2626" android:text="⚠  Report Flood  →" android:textColor="#FFFFFF"
-    android:textSize="18sp" app:cornerRadius="18dp" />
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:layout_marginTop="14dp" android:orientation="vertical" android:padding="18dp"
-    android:background="@drawable/bg_home_card">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="☁️ Weather now" android:textSize="17sp" android:textColor="#FFFFFF" android:textStyle="bold" />
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="--°C" android:textSize="48sp" android:textColor="#FFFFFF" android:id="@+id/temp" android:textStyle="bold" />
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="Loading…" android:textSize="16sp" android:textColor="#C5D3E6" android:id="@+id/condition" />
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="" android:textSize="13sp" android:textColor="#C5D3E6" android:id="@+id/details" android:layout_marginVertical="8dp" />
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-<TextView android:id="@+id/h0" android:layout_width="0dp" android:layout_height="wrap_content"
-    android:layout_weight="1" android:layout_margin="3dp" android:padding="8dp" android:gravity="center"
-    android:background="@drawable/bg_home_card" android:textColor="#FFFFFF" android:text="--" />
-<TextView android:id="@+id/h1" android:layout_width="0dp" android:layout_height="wrap_content"
-    android:layout_weight="1" android:layout_margin="3dp" android:padding="8dp" android:gravity="center"
-    android:background="@drawable/bg_home_card" android:textColor="#FFFFFF" android:text="--" />
-<TextView android:id="@+id/h2" android:layout_width="0dp" android:layout_height="wrap_content"
-    android:layout_weight="1" android:layout_margin="3dp" android:padding="8dp" android:gravity="center"
-    android:background="@drawable/bg_home_card" android:textColor="#FFFFFF" android:text="--" />
-<TextView android:id="@+id/h3" android:layout_width="0dp" android:layout_height="wrap_content"
-    android:layout_weight="1" android:layout_margin="3dp" android:padding="8dp" android:gravity="center"
-    android:background="@drawable/bg_home_card" android:textColor="#FFFFFF" android:text="--" />
+    android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="14dp"
+    android:backgroundTint="#DC2626" android:text="Report Flood" android:textColor="#FFFFFF" android:textSize="18sp"
+    app:cornerRadius="18dp" app:strokeColor="#66FFFFFF" app:strokeWidth="1dp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="16dp" android:background="@drawable/bg_home_card" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Weather now" android:textSize="17sp" android:textColor="#FFFFFF" android:textStyle="bold" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--°C" android:textSize="52sp" android:textColor="#FFFFFF" android:id="@+id/temp" android:textStyle="bold" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Loading…" android:textSize="15sp" android:textColor="#C5D3E6" android:id="@+id/condition" />
 </LinearLayout>
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="Forecast only. Weather data by Open-Meteo.com" android:textSize="11sp" android:textColor="#A8B8CC" android:layout_marginTop="6dp" />
+<ImageView android:layout_width="88dp" android:layout_height="88dp" android:src="@drawable/ic_w_cloud" android:importantForAccessibility="no" android:id="@+id/big_icon" />
 </LinearLayout>
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:layout_marginTop="14dp" android:orientation="vertical" android:padding="18dp"
-    android:background="@drawable/bg_home_card">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="Recent Incidents (sample)" android:textSize="17sp" android:textColor="#FFFFFF" android:textStyle="bold" />
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="● Moderate • Verified" android:textSize="13sp" android:textColor="#FBBF24" android:layout_marginTop="8dp" android:textStyle="bold" />
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="Main Library Walkway" android:textSize="16sp" android:textColor="#FFFFFF" android:textStyle="bold" />
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="Water pooling near entrance" android:textSize="13sp" android:textColor="#C5D3E6" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="8dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="3dp" android:padding="6dp" android:gravity="center" android:background="@drawable/bg_tile" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rain" android:textSize="11sp" android:textColor="#B8C7DB" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="15sp" android:textColor="#FFFFFF" android:id="@+id/rain" android:textStyle="bold" />
 </LinearLayout>
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:layout_marginTop="14dp" android:orientation="vertical" android:padding="18dp"
-    android:background="@drawable/bg_home_card">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="Recent Alerts (sample)" android:textSize="17sp" android:textColor="#FFFFFF" android:textStyle="bold" />
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="● No active severe alerts" android:textSize="14sp" android:textColor="#86EFAC" android:layout_marginTop="8dp" />
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="3dp" android:padding="6dp" android:gravity="center" android:background="@drawable/bg_tile" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wind" android:textSize="11sp" android:textColor="#B8C7DB" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="15sp" android:textColor="#FFFFFF" android:id="@+id/wind" android:textStyle="bold" />
 </LinearLayout>
-<com.google.android.material.button.MaterialButton android:id="@+id/logout_button"
-    style="?attr/borderlessButtonStyle" android:layout_width="match_parent"
-    android:layout_height="wrap_content" android:text="@string/action_logout" android:textColor="#FFFFFF" />
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="3dp" android:padding="6dp" android:gravity="center" android:background="@drawable/bg_tile" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Humidity" android:textSize="11sp" android:textColor="#B8C7DB" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="15sp" android:textColor="#FFFFFF" android:id="@+id/humidity" android:textStyle="bold" />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="4dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="3dp" android:padding="8dp" android:gravity="center" android:background="@drawable/bg_tile_now" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="13sp" android:textColor="#FFFFFF" android:id="@+id/t0" />
+<ImageView android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/ic_w_cloud" android:importantForAccessibility="no" android:id="@+id/c0" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--°" android:textSize="15sp" android:textColor="#FFFFFF" android:id="@+id/h0" android:textStyle="bold" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="3dp" android:padding="8dp" android:gravity="center" android:background="@drawable/bg_tile" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="13sp" android:textColor="#FFFFFF" android:id="@+id/t1" />
+<ImageView android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/ic_w_cloud" android:importantForAccessibility="no" android:id="@+id/c1" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--°" android:textSize="15sp" android:textColor="#FFFFFF" android:id="@+id/h1" android:textStyle="bold" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="3dp" android:padding="8dp" android:gravity="center" android:background="@drawable/bg_tile" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="13sp" android:textColor="#FFFFFF" android:id="@+id/t2" />
+<ImageView android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/ic_w_cloud" android:importantForAccessibility="no" android:id="@+id/c2" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--°" android:textSize="15sp" android:textColor="#FFFFFF" android:id="@+id/h2" android:textStyle="bold" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="3dp" android:padding="8dp" android:gravity="center" android:background="@drawable/bg_tile" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="13sp" android:textColor="#FFFFFF" android:id="@+id/t3" />
+<ImageView android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/ic_w_cloud" android:importantForAccessibility="no" android:id="@+id/c3" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--°" android:textSize="15sp" android:textColor="#FFFFFF" android:id="@+id/h3" android:textStyle="bold" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Forecast only · Weather data by Open-Meteo.com" android:textSize="11sp" android:textColor="#A8B8CC" android:gravity="center" android:layout_marginTop="6dp" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="16dp" android:background="@drawable/bg_home_card" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Recent Incidents" android:textSize="17sp" android:textColor="#FFFFFF" android:textStyle="bold" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SAMPLE" android:textSize="11sp" android:textColor="#A8B8CC" />
+</LinearLayout>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Moderate · Verified" android:textSize="12sp" android:textColor="#FBBF24" android:background="@drawable/bg_badge" android:paddingHorizontal="14dp" android:paddingVertical="4dp" android:layout_marginVertical="8dp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Main Library Walkway" android:textSize="16sp" android:textColor="#FFFFFF" android:textStyle="bold" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Water pooling near entrance" android:textSize="13sp" android:textColor="#C5D3E6" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="16dp" android:background="@drawable/bg_home_card" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Recent Alerts" android:textSize="17sp" android:textColor="#FFFFFF" android:textStyle="bold" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SAMPLE" android:textSize="11sp" android:textColor="#A8B8CC" />
+</LinearLayout>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● No active severe alerts" android:textSize="14sp" android:textColor="#86EFAC" android:layout_marginTop="8dp" />
+</LinearLayout>
 </LinearLayout>
 </ScrollView>
 </FrameLayout>
