@@ -16,4 +16,22 @@
     <string name="ai_confidence_badge">MODERATE (82% confidence)</string>
     <string name="ai_caveat_text">Caveat: Estimate based on visible image cues only. Final severity and public alert verification are performed by an authorised administrator.</string>
     <string name="btn_submit_report">Submit Report (Status: Pending)</string>
+
+    <!-- Additional screen strings -->
+    <string name="flood_incident_details">Flood Incident Details</string>
+    <string name="flood_photo">Flood photo</string>
+    <string name="severity">Severity: --</string>
+    <string name="status">Status: --</string>
+    <string name="location">Location</string>
+    <string name="universiti_malaya_campus">Universiti Malaya Campus</string>
+    <string name="coordinates">Coordinates</string>
+    <string name="_3_1209_101_6538">3.1209, 101.6538</string>
+    <string name="description">Description</string>
+    <string name="no_description_provided">No description provided.</string>
+    <string name="back_to_map">Back to Map</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_report">Report</string>
+    <string name="nav_alerts">Alerts</string>
 </resources>

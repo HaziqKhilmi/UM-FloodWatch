@@ -42,10 +42,11 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 
-    // Import the Firebase BoM
-    implementation(platform("com.google.firebase:firebase-bom:35.0.2"))
+    implementation("com.google.android.gms:play-services-maps:20.1.0")
 
-    // Add the Firebase products for UM FloodWatch (no version numbers needed)
+    // Firebase products for UM FloodWatch (no version numbers needed)
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-messaging")

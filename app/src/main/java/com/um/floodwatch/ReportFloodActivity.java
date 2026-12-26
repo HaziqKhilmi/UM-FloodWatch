@@ -7,6 +7,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.location.Location;
 import android.location.LocationManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Base64;
 import android.view.View;
@@ -79,11 +80,13 @@ public class ReportFloodActivity extends AppCompatActivity {
     private final ActivityResultLauncher<String> galleryLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null) {
-                    try (InputStream is = getContentResolver().openInputStream(uri)) {
-                        selectedBitmap = BitmapFactory.decodeStream(is);
-                        imagePreview.setImageBitmap(selectedBitmap);
-                        imagePreview.setPadding(0, 0, 0, 0);
-                        imagePreview.setImageTintList(null);
+                    try {
+                        selectedBitmap = loadDownsampledBitmap(uri, 1024, 1024);
+                        if (selectedBitmap != null) {
+                            imagePreview.setImageBitmap(selectedBitmap);
+                            imagePreview.setPadding(0, 0, 0, 0);
+                            imagePreview.setImageTintList(null);
+                        }
                     } catch (IOException e) {
                         Toast.makeText(this, "Failed to load image", Toast.LENGTH_SHORT).show();
                     }
@@ -138,6 +141,36 @@ public class ReportFloodActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         executor.shutdown();
+    }
+
+    private Bitmap loadDownsampledBitmap(Uri uri, int reqWidth, int reqHeight) throws IOException {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        try (InputStream is = getContentResolver().openInputStream(uri)) {
+            BitmapFactory.decodeStream(is, null, options);
+        }
+
+        options.inSampleSize = calculateInSampleSize(options, reqWidth, reqHeight);
+        options.inJustDecodeBounds = false;
+
+        try (InputStream is = getContentResolver().openInputStream(uri)) {
+            return BitmapFactory.decodeStream(is, null, options);
+        }
+    }
+
+    private static int calculateInSampleSize(BitmapFactory.Options options, int reqWidth, int reqHeight) {
+        final int height = options.outHeight;
+        final int width = options.outWidth;
+        int inSampleSize = 1;
+
+        if (height > reqHeight || width > reqWidth) {
+            final int halfHeight = height / 2;
+            final int halfWidth = width / 2;
+            while ((halfHeight / inSampleSize) >= reqHeight && (halfWidth / inSampleSize) >= reqWidth) {
+                inSampleSize *= 2;
+            }
+        }
+        return inSampleSize;
     }
 
     private void checkCameraPermissionAndLaunch() {
