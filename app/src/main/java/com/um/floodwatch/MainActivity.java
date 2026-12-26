@@ -1,5 +1,6 @@
 package com.um.floodwatch;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -19,7 +20,6 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        // The bottom bar handles its own bottom inset.
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, bars.top, bars.right, 0);
@@ -28,7 +28,15 @@ public class MainActivity extends AppCompatActivity {
 
         BottomNavigationView nav = findViewById(R.id.bottom_nav);
         nav.setOnItemSelectedListener(item -> {
-            show(screenFor(item.getItemId()));
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_report) {
+                startActivity(new Intent(this, ReportFloodActivity.class));
+                return true;
+            } else if (itemId == R.id.nav_map) {
+                startActivity(new Intent(this, FloodMapActivity.class));
+                return true;
+            }
+            show(screenFor(itemId));
             return true;
         });
 
