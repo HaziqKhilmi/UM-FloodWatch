@@ -1,7 +1,7 @@
 package com.um.floodwatch;
 
 import android.os.Bundle;
-
+import android.content.Intent;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -28,6 +28,10 @@ public class MainActivity extends AppCompatActivity {
 
         BottomNavigationView nav = findViewById(R.id.bottom_nav);
         nav.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.nav_map) {
+                startActivity(new Intent(this, FloodMapActivity.class));
+                return true;
+            }
             show(screenFor(item.getItemId()));
             return true;
         });

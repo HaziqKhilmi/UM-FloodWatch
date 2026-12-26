@@ -73,6 +73,10 @@ public class FloodMapActivity extends AppCompatActivity implements OnMapReadyCal
                         String locationName = doc.getString("locationName");
                         String status = doc.getString("status");
 
+                        if ("Rejected".equalsIgnoreCase(status)) {
+                            continue;
+                        }
+
                         LatLng pos = new LatLng(lat, lng);
                         Marker marker = mMap.addMarker(new MarkerOptions()
                                 .position(pos)
