@@ -16,7 +16,9 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        EdgeToEdge.enable(this,
+                androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+                androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT));
         setContentView(R.layout.activity_main);
 
         // The bottom bar handles its own bottom inset.
@@ -41,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
         if (itemId == R.id.nav_map) return PlaceholderFragment.newInstance(R.string.nav_map);
         if (itemId == R.id.nav_report) return PlaceholderFragment.newInstance(R.string.nav_report);
         if (itemId == R.id.nav_alerts) return PlaceholderFragment.newInstance(R.string.nav_alerts);
-        return PlaceholderFragment.newInstance(R.string.nav_home);
+        return new HomeFragment();
     }
 
     private void show(Fragment fragment) {
