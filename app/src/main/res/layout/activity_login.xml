@@ -41,10 +41,15 @@
                 <com.google.android.material.textfield.TextInputEditText android:id="@+id/password"
                     android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:textColor="#FFFFFF" />
             </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:id="@+id/login_error"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:textColor="#FF6B6B"
+                android:textStyle="bold" android:accessibilityLiveRegion="polite"
+                android:visibility="gone" />
             <CheckBox android:id="@+id/remember_me" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:layout_marginTop="8dp"
                 android:checked="true" android:text="@string/remember_me"
-                android:textColor="#FFFFFF" app:buttonTint="#FFFFFF" />
+                android:textColor="#FFFFFF" app:buttonTint="#FFFFFF" app:buttonIconTint="@color/navy" />
             <com.google.android.material.button.MaterialButton android:id="@+id/login_button"
                 android:layout_width="match_parent" android:layout_height="56dp"
                 android:layout_marginTop="8dp" android:background="@drawable/bg_login_button"
