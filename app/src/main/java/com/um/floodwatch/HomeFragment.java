@@ -1,11 +1,14 @@
 package com.um.floodwatch;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.ImageView;
 import android.widget.TextView;
+import androidx.appcompat.app.AlertDialog;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -37,18 +40,7 @@ public class HomeFragment extends Fragment {
             BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
             nav.setSelectedItemId(R.id.nav_report);
         });
-        view.findViewById(R.id.account_button).setOnClickListener(v ->
-                new MaterialAlertDialogBuilder(requireContext())
-                        .setTitle("Account")
-                        .setMessage("Your profile will appear here after login is connected.")
-                        .setNegativeButton("Close", null)
-                        .setPositiveButton("Log out", (dialog, which) -> {
-                            // FW-07: also sign out of Firebase
-                            Intent intent = new Intent(requireContext(), LoginActivity.class);
-                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                            startActivity(intent);
-                        })
-                        .show());
+        view.findViewById(R.id.account_button).setOnClickListener(v -> showAccount());
 
         // Let the photo run behind the status bar, but keep the content below it
         View scroll = view.findViewById(R.id.home_scroll);
@@ -57,6 +49,23 @@ public class HomeFragment extends Fragment {
             return insets;
         });
         ViewCompat.requestApplyInsets(scroll);
+    }
+
+    private void showAccount() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Account")
+                .setMessage(user == null ? "Not signed in" : user.getEmail())
+                .setNegativeButton("Close", null)
+                .setPositiveButton("Log out", (d, which) -> AuthRouter.logOut(requireActivity()))
+                .show();
+        if (user != null) {
+            FirebaseFirestore.getInstance().collection("users").document(user.getUid()).get()
+                    .addOnSuccessListener(doc -> {
+                        String name = doc.getString("fullName");
+                        if (name != null) dialog.setMessage(name + "\n" + user.getEmail());
+                    });
+        }
     }
 
     // FW-09: UM campus weather from Open-Meteo (no API key needed)

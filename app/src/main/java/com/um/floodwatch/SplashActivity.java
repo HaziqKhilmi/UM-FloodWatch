@@ -1,6 +1,5 @@
 package com.um.floodwatch;
 
-import android.content.Intent;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Handler;
@@ -10,8 +9,10 @@ public class SplashActivity extends AppCompatActivity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable next = () -> {
-        startActivity(new Intent(this, LoginActivity.class));
-        finish();
+        if (!getSharedPreferences("auth", MODE_PRIVATE).getBoolean("remember", false)) {
+            com.google.firebase.auth.FirebaseAuth.getInstance().signOut();
+        }
+        AuthRouter.openDashboard(this); // goes to Login if signed out
     };
 
     @Override

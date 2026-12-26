@@ -5,7 +5,11 @@ import android.graphics.Color;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import android.util.Patterns;
+import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Toast;
+import android.view.View;
+import com.google.firebase.auth.FirebaseAuth;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 
@@ -27,7 +31,7 @@ public class LoginActivity extends AppCompatActivity {
             } else if (password.length() < 6) {
                 password.setError(getString(R.string.error_password));
             } else {
-                openHome(); // FW-07: sign in with Firebase first
+                signIn(v, text(email), password.getText().toString());
             }
         });
         findViewById(R.id.to_register).setOnClickListener(v ->
@@ -38,9 +42,18 @@ public class LoginActivity extends AppCompatActivity {
         return field.getText().toString().trim();
     }
 
-    private void openHome() {
-        Intent intent = new Intent(this, MainActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
+    private void signIn(View button, String email, String password) {
+        button.setEnabled(false);
+        boolean remember = ((CheckBox) findViewById(R.id.remember_me)).isChecked();
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(email, password)
+                .addOnSuccessListener(result -> {
+                    getSharedPreferences("auth", MODE_PRIVATE).edit()
+                            .putBoolean("remember", remember).apply();
+                    AuthRouter.openDashboard(this);
+                })
+                .addOnFailureListener(e -> {
+                    button.setEnabled(true);
+                    Toast.makeText(this, e.getLocalizedMessage(), Toast.LENGTH_LONG).show();
+                });
     }
 }
