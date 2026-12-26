@@ -1,0 +1,59 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/bg_login" android:scaleType="centerCrop"
+        android:importantForAccessibility="no" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:fillViewport="true" android:fitsSystemWindows="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"
+            android:padding="24dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp"
+            android:background="@drawable/bg_glass_card">
+
+            <ImageView android:layout_width="match_parent" android:layout_height="110dp"
+                android:src="@drawable/logo_drop" android:contentDescription="@string/app_name" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/brand_name" android:gravity="center" android:textColor="#FFFFFF" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/login_title" android:layout_marginTop="16dp" android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/login_subtitle" android:textColor="#E6FFFFFF" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:hint="@string/hint_email" android:textColorHint="#E6FFFFFF"
+                app:hintTextColor="#FFFFFF" app:boxStrokeColor="@color/glass_stroke"
+                app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp"
+                app:startIconDrawable="@drawable/ic_mail" app:startIconTint="#FFFFFF" >
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/email"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textEmailAddress" android:textColor="#FFFFFF" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:hint="@string/hint_password" android:textColorHint="#E6FFFFFF"
+                app:hintTextColor="#FFFFFF" app:boxStrokeColor="@color/glass_stroke"
+                app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp"
+                app:startIconDrawable="@drawable/ic_lock" app:startIconTint="#FFFFFF" app:endIconMode="password_toggle" app:endIconTint="#FFFFFF">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/password"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:textColor="#FFFFFF" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <CheckBox android:id="@+id/remember_me" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:checked="true" android:text="@string/remember_me"
+                android:textColor="#FFFFFF" app:buttonTint="#FFFFFF" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/login_button"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:layout_marginTop="8dp" android:background="@drawable/bg_login_button"
+                app:backgroundTint="@null" android:text="@string/action_login"
+                android:textColor="#FFFFFF" android:textSize="16sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/to_register"
+                style="?attr/borderlessButtonStyle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/link_register" android:textColor="#FFFFFF" />
+        </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
