@@ -7,7 +7,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.util.Patterns;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import android.view.View;
 import com.google.firebase.auth.FirebaseAuth;
 import androidx.activity.EdgeToEdge;
@@ -44,6 +47,8 @@ public class LoginActivity extends AppCompatActivity {
 
     private void signIn(View button, String email, String password) {
         button.setEnabled(false);
+        TextView error = findViewById(R.id.login_error);
+        error.setVisibility(View.GONE);
         boolean remember = ((CheckBox) findViewById(R.id.remember_me)).isChecked();
         FirebaseAuth.getInstance().signInWithEmailAndPassword(email, password)
                 .addOnSuccessListener(result -> {
@@ -53,7 +58,11 @@ public class LoginActivity extends AppCompatActivity {
                 })
                 .addOnFailureListener(e -> {
                     button.setEnabled(true);
-                    Toast.makeText(this, e.getLocalizedMessage(), Toast.LENGTH_LONG).show();
+                    boolean wrongLogin = e instanceof FirebaseAuthInvalidCredentialsException
+                            || e instanceof FirebaseAuthInvalidUserException;
+                    error.setText(wrongLogin ? "Incorrect username or password"
+                            : e.getLocalizedMessage());
+                    error.setVisibility(View.VISIBLE);
                 });
     }
 }
