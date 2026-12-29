@@ -4,7 +4,7 @@ import com.google.firebase.Timestamp;
 
 public class FloodReport {
     private String reportId;
-    private String reporterId;
+    private String userId;
     private String reporterName;
     private String description;
     private String photoUrl;
@@ -22,12 +22,12 @@ public class FloodReport {
     public FloodReport() {
     }
 
-    public FloodReport(String reportId, String reporterId, String reporterName,
+    public FloodReport(String reportId, String userId, String reporterName,
             String description, String photoUrl, double latitude,
             double longitude, String locationName, String userSeverity,
             String status, Timestamp createdAt, Timestamp updatedAt) {
         this.reportId = reportId;
-        this.reporterId = reporterId;
+        this.userId = userId;
         this.reporterName = reporterName;
         this.description = description;
         this.photoUrl = photoUrl;
@@ -48,12 +48,12 @@ public class FloodReport {
         this.reportId = reportId;
     }
 
-    public String getReporterId() {
-        return reporterId;
+    public String getuserrId() {
+        return userId;
     }
 
-    public void setReporterId(String reporterId) {
-        this.reporterId = reporterId;
+    public void setUserId(String userId) {
+        this.userId = userId;
     }
 
     public String getReporterName() {
