@@ -77,18 +77,16 @@
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="16dp" android:background="@drawable/bg_home_card" android:orientation="vertical">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Recent Incidents" android:textSize="17sp" android:textColor="#FFFFFF" android:textStyle="bold" />
-<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SAMPLE" android:textSize="11sp" android:textColor="#A8B8CC" />
 </LinearLayout>
-<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Moderate · Verified" android:textSize="12sp" android:textColor="#FBBF24" android:background="@drawable/bg_badge" android:paddingHorizontal="14dp" android:paddingVertical="4dp" android:layout_marginVertical="8dp" />
-<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Main Library Walkway" android:textSize="16sp" android:textColor="#FFFFFF" android:textStyle="bold" />
-<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Water pooling near entrance" android:textSize="13sp" android:textColor="#C5D3E6" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/incident_badge" android:text="—" android:textSize="12sp" android:textColor="#FBBF24" android:background="@drawable/bg_badge" android:paddingHorizontal="14dp" android:paddingVertical="4dp" android:layout_marginVertical="8dp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/incident_title" android:text="No verified incidents" android:textSize="16sp" android:textColor="#FFFFFF" android:textStyle="bold" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/incident_body" android:text="" android:textSize="13sp" android:textColor="#C5D3E6" />
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="16dp" android:background="@drawable/bg_home_card" android:orientation="vertical">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Recent Alerts" android:textSize="17sp" android:textColor="#FFFFFF" android:textStyle="bold" />
-<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SAMPLE" android:textSize="11sp" android:textColor="#A8B8CC" />
 </LinearLayout>
-<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● No active severe alerts" android:textSize="14sp" android:textColor="#86EFAC" android:layout_marginTop="8dp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/alert_text" android:text="Loading…" android:textSize="14sp" android:textColor="#86EFAC" android:layout_marginTop="8dp" />
 </LinearLayout>
 </LinearLayout>
 </ScrollView>

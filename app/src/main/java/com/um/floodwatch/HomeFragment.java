@@ -5,6 +5,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.widget.ImageView;
 import android.widget.TextView;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.ListenerRegistration;
 import androidx.appcompat.app.AlertDialog;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -32,6 +34,7 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         loadWeather(view);
+        listenForUpdates(view);
         view.findViewById(R.id.bell_button).setOnClickListener(v -> {
             BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
             nav.setSelectedItemId(R.id.nav_alerts);
@@ -66,6 +69,50 @@ public class HomeFragment extends Fragment {
                         if (name != null) dialog.setMessage(name + "\n" + user.getEmail());
                     });
         }
+    }
+
+    private final java.util.List<ListenerRegistration> listeners = new java.util.ArrayList<>();
+
+    private void listenForUpdates(View view) {
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        listeners.add(db.collection("floodReports").whereEqualTo("status", "Verified")
+                .addSnapshotListener((snapshot, error) -> {
+                    if (snapshot == null) return;
+                    view.findViewById(R.id.incident_badge)
+                            .setVisibility(snapshot.isEmpty() ? View.GONE : View.VISIBLE);
+                    if (snapshot.isEmpty()) {
+                        setText(view, R.id.incident_title, "No verified incidents");
+                        setText(view, R.id.incident_body, "");
+                        return;
+                    }
+                    DocumentSnapshot latest = snapshot.getDocuments().get(0);
+                    for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                        if (verified(doc).after(verified(latest))) latest = doc;
+                    }
+                    setText(view, R.id.incident_badge, latest.getString("adminSeverity") + " · Verified");
+                    setText(view, R.id.incident_title, latest.getString("locationName"));
+                    setText(view, R.id.incident_body, latest.getString("description"));
+                }));
+        listeners.add(db.collection("notifications").addSnapshotListener((snapshot, error) -> {
+            if (snapshot == null) return;
+            java.util.List<DocumentSnapshot> alerts =
+                    AlertsFragment.newestFirst(snapshot.getDocuments());
+            setText(view, R.id.alert_text, alerts.isEmpty() ? "No active alerts"
+                    : alerts.get(0).getString("title") + "\n" + alerts.get(0).getString("message"));
+        }));
+    }
+
+    private static java.util.Date verified(DocumentSnapshot doc) {
+        java.util.Date date = doc.getDate("verifiedAt",
+                DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
+        return date == null ? new java.util.Date(0) : date;
+    }
+
+    @Override
+    public void onDestroyView() {
+        for (ListenerRegistration listener : listeners) listener.remove();
+        listeners.clear();
+        super.onDestroyView();
     }
 
     // FW-09: UM campus weather from Open-Meteo (no API key needed)
