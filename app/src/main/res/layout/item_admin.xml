@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+    android:background="@drawable/bg_admin_box" android:orientation="vertical" android:padding="12dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<ImageView android:id="@+id/item_photo" android:layout_width="72dp" android:layout_height="72dp" android:layout_marginEnd="12dp" android:scaleType="centerCrop" android:contentDescription="Report photo" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView android:id="@+id/item_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/text_primary" />
+<TextView android:id="@+id/item_body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/text_secondary" />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+<com.google.android.material.button.MaterialButton android:id="@+id/item_primary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" app:cornerRadius="10dp" />
+<com.google.android.material.button.MaterialButton android:id="@+id/item_secondary" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:textColor="@color/red" app:cornerRadius="10dp" app:strokeColor="@color/red" />
+</LinearLayout>
+</LinearLayout>

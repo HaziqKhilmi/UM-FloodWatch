@@ -29,6 +29,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".AdminDashboardActivity" />
+        <activity android:name=".AdminReviewActivity" />
         <activity android:name=".LoginActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".RegisterActivity" android:windowSoftInputMode="adjustResize" />
         <activity
