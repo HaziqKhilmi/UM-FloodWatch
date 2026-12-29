@@ -61,7 +61,10 @@ public class AlertsFragment extends Fragment {
     static List<DocumentSnapshot> newestFirst(List<DocumentSnapshot> all) {
         List<DocumentSnapshot> active = new ArrayList<>();
         for (DocumentSnapshot doc : all) {
-            if (!Boolean.FALSE.equals(doc.getBoolean("active"))) active.add(doc);
+            if (Boolean.FALSE.equals(doc.getBoolean("active"))) continue;
+            // skip incomplete entries, e.g. hand-made test documents
+            if (doc.getString("title") == null || doc.getString("message") == null) continue;
+            active.add(doc);
         }
         active.sort((a, b) -> date(b).compareTo(date(a)));
         return active;

@@ -27,6 +27,7 @@ public class MainActivity extends AppCompatActivity {
             requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1);
         }
         com.google.firebase.messaging.FirebaseMessaging.getInstance().subscribeToTopic("all");
+        watchForAlerts();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -51,6 +52,45 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             show(screenFor(R.id.nav_home));
         }
+    }
+
+    private com.google.firebase.firestore.ListenerRegistration alertListener;
+
+    /** Shows a local notification for each new alert while the app is running. */
+    private void watchForAlerts() {
+        android.app.NotificationManager manager = getSystemService(android.app.NotificationManager.class);
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            manager.createNotificationChannel(new android.app.NotificationChannel(
+                    "alerts", "Flood alerts", android.app.NotificationManager.IMPORTANCE_HIGH));
+        }
+        boolean[] firstLoad = {true};
+        alertListener = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                .collection("notifications").addSnapshotListener((snapshot, error) -> {
+                    if (snapshot == null) return;
+                    if (firstLoad[0]) { // do not repeat old alerts
+                        firstLoad[0] = false;
+                        return;
+                    }
+                    for (com.google.firebase.firestore.DocumentChange change : snapshot.getDocumentChanges()) {
+                        if (change.getType() != com.google.firebase.firestore.DocumentChange.Type.ADDED) continue;
+                        String message = change.getDocument().getString("message");
+                        if (message == null || change.getDocument().getString("title") == null) continue;
+                        manager.notify(change.getDocument().getId().hashCode(),
+                                new androidx.core.app.NotificationCompat.Builder(this, "alerts")
+                                        .setSmallIcon(R.drawable.ic_alerts)
+                                        .setContentTitle(change.getDocument().getString("title"))
+                                        .setContentText(message)
+                                        .setPriority(androidx.core.app.NotificationCompat.PRIORITY_HIGH)
+                                        .setAutoCancel(true)
+                                        .build());
+                    }
+                });
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (alertListener != null) alertListener.remove();
+        super.onDestroy();
     }
 
     private Fragment screenFor(int itemId) {
