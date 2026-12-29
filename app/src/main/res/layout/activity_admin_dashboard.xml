@@ -1,0 +1,77 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background" android:orientation="vertical">
+<FrameLayout android:layout_width="match_parent" android:layout_height="140dp">
+<ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bg_admin_header" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+<LinearLayout android:id="@+id/header_row" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:padding="16dp">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical">
+<ImageView android:layout_width="44dp" android:layout_height="48dp" android:src="@drawable/logo_drop" android:contentDescription="@string/app_name" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UM FLOODWATCH" android:textSize="7sp" android:textStyle="bold" android:textColor="@color/white" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UM FloodWatch" android:textSize="18sp" android:textColor="@color/white" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="ADMIN" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/white" android:background="@drawable/bg_admin_badge" android:paddingHorizontal="8dp" android:paddingVertical="2dp" />
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Universiti Malaya, KL" android:textSize="13sp" android:textColor="@color/white" android:drawableStart="@drawable/ic_pin_small" android:drawablePadding="4dp"/>
+</LinearLayout>
+<ImageButton android:id="@+id/bell_button" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="8dp" android:background="@drawable/bg_circle" android:src="@drawable/ic_alerts" android:contentDescription="Alerts" app:tint="#FFFFFF" />
+<ImageButton android:id="@+id/account_button" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="8dp" android:background="@drawable/bg_circle" android:src="@drawable/ic_person" android:contentDescription="Account" app:tint="#FFFFFF" />
+</LinearLayout>
+</FrameLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<ScrollView android:id="@+id/page_dashboard" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="visible">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_admin_box" android:paddingVertical="8dp" android:layout_marginBottom="8dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textSize="30sp" android:textColor="@color/amber" android:id="@+id/count_pending" android:gravity="center" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pending" android:textSize="13sp" android:textColor="@color/text_secondary" android:gravity="center"/>
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textSize="30sp" android:textColor="@color/red" android:id="@+id/count_active" android:gravity="center" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Active" android:textSize="13sp" android:textColor="@color/text_secondary" android:gravity="center"/>
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textSize="30sp" android:textColor="@color/blue" android:id="@+id/count_alerts" android:gravity="center" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Alerts live" android:textSize="13sp" android:textColor="@color/text_secondary" android:gravity="center"/>
+</LinearLayout>
+</LinearLayout>
+<com.google.android.material.button.MaterialButton android:id="@+id/broadcast_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Broadcast Official Alert" android:backgroundTint="@color/red"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pending verification" android:textSize="18sp" android:textColor="@color/text_primary" android:textStyle="bold"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/dash_queue" android:orientation="vertical">
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Latest broadcast" android:textSize="18sp" android:textColor="@color/text_primary" android:textStyle="bold" android:layout_marginTop="12dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="None yet" android:textSize="15sp" android:textColor="@color/text_secondary" android:id="@+id/latest_alert"/>
+</LinearLayout>
+</ScrollView>
+<LinearLayout android:id="@+id/page_map" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp">
+<com.google.android.material.button.MaterialButton android:insetLeft="2dp" android:insetRight="2dp" android:paddingHorizontal="0dp" app:cornerRadius="10dp" android:id="@+id/filter_all" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="All" android:textSize="11sp" />
+<com.google.android.material.button.MaterialButton android:insetLeft="2dp" android:insetRight="2dp" android:paddingHorizontal="0dp" app:cornerRadius="10dp" android:id="@+id/filter_pending" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Pending" android:textSize="11sp" />
+<com.google.android.material.button.MaterialButton android:insetLeft="2dp" android:insetRight="2dp" android:paddingHorizontal="0dp" app:cornerRadius="10dp" android:id="@+id/filter_verified" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Verified" android:textSize="11sp" />
+<com.google.android.material.button.MaterialButton android:insetLeft="2dp" android:insetRight="2dp" android:paddingHorizontal="0dp" app:cornerRadius="10dp" android:id="@+id/filter_resolved" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Resolved" android:textSize="11sp" />
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Orange pending · Red verified · Blue resolved" android:textSize="12sp" android:textColor="@color/text_secondary" android:gravity="center"/>
+<androidx.fragment.app.FragmentContainerView android:id="@+id/admin_map" android:name="com.google.android.gms.maps.SupportMapFragment" android:layout_width="match_parent" android:layout_height="match_parent" />
+</LinearLayout>
+<ScrollView android:id="@+id/page_verify" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Student submissions" android:textSize="20sp" android:textColor="@color/text_primary" android:textStyle="bold" android:id="@+id/verify_title"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/verify_queue" android:orientation="vertical">
+</LinearLayout>
+</LinearLayout>
+</ScrollView>
+<ScrollView android:id="@+id/page_alerts" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="New official alert" android:textSize="20sp" android:textColor="@color/text_primary" android:textStyle="bold" android:id="@+id/form_title"/>
+<EditText android:id="@+id/alert_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Title" android:minHeight="48dp" android:inputType="textCapSentences"/>
+<EditText android:id="@+id/alert_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Message, e.g. Please beware of heavy rain" android:minHeight="48dp" android:inputType="textMultiLine|textCapSentences" android:minLines="3"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/send_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Send alert" android:backgroundTint="@color/red"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/cancel_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cancel" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Shown to all users inside the app" android:textSize="12sp" android:textColor="@color/text_secondary" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Active broadcasts" android:textSize="18sp" android:textColor="@color/text_primary" android:textStyle="bold" android:layout_marginTop="16dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/alert_list" android:orientation="vertical">
+</LinearLayout>
+</LinearLayout>
+</ScrollView>
+</FrameLayout>
+<com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/admin_nav" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#0E2238" app:itemIconTint="@color/nav_item" app:itemTextColor="@color/nav_item" app:labelVisibilityMode="labeled" app:menu="@menu/admin_nav" />
+</LinearLayout>

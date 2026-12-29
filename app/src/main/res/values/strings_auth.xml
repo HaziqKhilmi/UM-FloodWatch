@@ -1,0 +1,25 @@
+<resources>
+    <string name="login_title">Welcome back</string>
+    <string name="register_title">Create account</string>
+    <string name="home_title">Campus flood watch</string>
+    <string name="hint_name">Full name</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm">Confirm password</string>
+    <string name="action_login">Log in</string>
+    <string name="action_register">Register</string>
+    <string name="action_report">Report flood</string>
+    <string name="action_logout">Log out</string>
+    <string name="link_register">New here? Create an account</string>
+    <string name="link_login">Already registered? Log in</string>
+    <string name="error_required">Required</string>
+    <string name="error_email">Enter a valid email</string>
+    <string name="error_password">At least 6 characters</string>
+    <string name="error_match">Passwords do not match</string>
+    <string name="weather_title">Weather</string>
+    <string name="weather_body">Coming soon</string>
+    <string name="incidents_title">Recent incidents</string>
+    <string name="incidents_body">SAMPLE: Moderate flooding, Main Library walkway (Verified)</string>
+    <string name="alerts_title">Recent alerts</string>
+    <string name="alerts_body">SAMPLE: No new alerts</string>
+</resources>

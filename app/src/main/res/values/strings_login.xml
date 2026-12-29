@@ -1,0 +1,5 @@
+<resources>
+    <string name="brand_name">UM FLOODWATCH</string>
+    <string name="login_subtitle">Sign in to stay updated on campus flood alerts</string>
+    <string name="remember_me">Remember me</string>
+</resources>
