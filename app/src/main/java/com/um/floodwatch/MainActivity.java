@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
     private Fragment screenFor(int itemId) {
         if (itemId == R.id.nav_map) return PlaceholderFragment.newInstance(R.string.nav_map);
         if (itemId == R.id.nav_report) return PlaceholderFragment.newInstance(R.string.nav_report);
-        if (itemId == R.id.nav_alerts) return PlaceholderFragment.newInstance(R.string.nav_alerts);
+        if (itemId == R.id.nav_alerts) return new AlertsFragment();
         return new HomeFragment();
     }
 
