@@ -22,6 +22,12 @@ public class MainActivity extends AppCompatActivity {
                 androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT));
         setContentView(R.layout.activity_main);
 
+        // FW-21: allow notifications and join the "all" topic for console test pushes
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1);
+        }
+        com.google.firebase.messaging.FirebaseMessaging.getInstance().subscribeToTopic("all");
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, 0, bars.right, 0);
