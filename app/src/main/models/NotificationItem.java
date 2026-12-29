@@ -1,5 +1,7 @@
 package com.um.floodwatch.models;
 
+import com.google.firebase.Timestamp;
+
 public class NotificationItem {
 
     private String notificationId;
