@@ -15,7 +15,7 @@
     <string name="ai_estimate_title">AI Image Estimate (Decision Support Only):</string>
     <string name="ai_confidence_badge">MODERATE (82% confidence)</string>
     <string name="ai_caveat_text">Caveat: Estimate based on visible image cues only. Final severity and public alert verification are performed by an authorised administrator.</string>
-    <string name="btn_submit_report">Submit Report (Status: Pending)</string>
+    <string name="btn_submit_report">Submit Report</string>
 
     <!-- Additional screen strings -->
     <string name="flood_incident_details">Flood Incident Details</string>

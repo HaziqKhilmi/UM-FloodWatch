@@ -2,6 +2,7 @@ package com.um.floodwatch;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -26,6 +27,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -111,8 +113,35 @@ public class ReportFloodActivity extends AppCompatActivity {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
             return insets;
+        });
+
+        // Bottom Navigation Bar setup
+        BottomNavigationView nav = findViewById(R.id.bottom_nav);
+        nav.setSelectedItemId(R.id.nav_report);
+        nav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_report) {
+                return true; // Already on the Report screen
+            }
+            if (id == R.id.nav_map) {
+                startActivity(new Intent(this, FloodMapActivity.class));
+                finish();
+                overridePendingTransition(R.anim.slide_in_left_report_to_map, R.anim.slide_out_right_report_to_map);
+                return true;
+            }
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.putExtra("selected_tab", id);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+            if (id == R.id.nav_alerts) {
+                overridePendingTransition(R.anim.slide_in_right_report_to_alerts, R.anim.slide_out_left_report_to_alerts);
+            } else {
+                overridePendingTransition(R.anim.slide_in_left_report_to_map, R.anim.slide_out_right_report_to_map);
+            }
+            return true;
         });
 
         // Initialize UI Views

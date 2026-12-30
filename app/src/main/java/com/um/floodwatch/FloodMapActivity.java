@@ -16,7 +16,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import java.util.HashMap;
 import java.util.Map;
-
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 public class FloodMapActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     private GoogleMap mMap;
@@ -31,6 +31,35 @@ public class FloodMapActivity extends AppCompatActivity implements OnMapReadyCal
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_flood_map);
+        BottomNavigationView nav = findViewById(R.id.bottom_nav);
+        nav.setSelectedItemId(R.id.nav_map);
+        nav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_map) {
+                return true; // Already on the Map screen
+            }
+            if (id == R.id.nav_report) {
+                startActivity(new Intent(this, ReportFloodActivity.class));
+                finish();
+                // Map -> Report: slide right to left
+                overridePendingTransition(R.anim.slide_in_right_report_to_alerts, R.anim.slide_out_left_report_to_alerts);
+                return true;
+            }
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.putExtra("selected_tab", id);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+            if (id == R.id.nav_alerts) {
+                // Map -> Alerts: slide right to left
+                overridePendingTransition(R.anim.slide_in_right_report_to_alerts, R.anim.slide_out_left_report_to_alerts);
+            } else {
+                // Map -> Home: slide left to right
+                overridePendingTransition(R.anim.slide_in_left_report_to_map, R.anim.slide_out_right_report_to_map);
+            }
+            return true;
+        });
+        // ----------------------
 
         db = FirebaseFirestore.getInstance();
 

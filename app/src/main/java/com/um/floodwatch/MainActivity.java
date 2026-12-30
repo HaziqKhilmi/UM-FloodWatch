@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -38,11 +39,21 @@ public class MainActivity extends AppCompatActivity {
         BottomNavigationView nav = findViewById(R.id.bottom_nav);
         nav.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
+            int currentTab = nav.getSelectedItemId();
+
             if (itemId == R.id.nav_report) {
                 startActivity(new Intent(this, ReportFloodActivity.class));
+                if (currentTab == R.id.nav_alerts) {
+                    // Alerts -> Report: slide left to right
+                    overridePendingTransition(R.anim.slide_in_left_report_to_map, R.anim.slide_out_right_report_to_map);
+                }
                 return true;
             } else if (itemId == R.id.nav_map) {
                 startActivity(new Intent(this, FloodMapActivity.class));
+                if (currentTab == R.id.nav_alerts) {
+                    // Alerts -> Map: slide left to right
+                    overridePendingTransition(R.anim.slide_in_left_report_to_map, R.anim.slide_out_right_report_to_map);
+                }
                 return true;
             }
             show(screenFor(itemId));
@@ -52,6 +63,15 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             show(screenFor(R.id.nav_home));
         }
+    }
+
+    @Override
+    protected void onNewIntent(@NonNull Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        int tabId = intent.getIntExtra("selected_tab", R.id.nav_home);
+        BottomNavigationView nav = findViewById(R.id.bottom_nav);
+        nav.setSelectedItemId(tabId);
     }
 
     private com.google.firebase.firestore.ListenerRegistration alertListener;
