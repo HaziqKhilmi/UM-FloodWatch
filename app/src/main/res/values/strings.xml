@@ -1,13 +1,11 @@
 <resources>
     <string name="app_name">UMFloodWatch</string>
     <string name="report_flood_header_title">Report Flood &amp; AI Assessment</string>
-    <string name="step_1_of_2">Step 1 of 2</string>
     <string name="flood_photo_preview_desc">Flood Photo Preview</string>
     <string name="btn_take_photo">Take Photo</string>
     <string name="btn_choose_gallery">Choose Gallery</string>
     <string name="hint_location">Location</string>
     <string name="sample_location">Kompleks Perdanasiswa Car Park</string>
-    <string name="btn_use_gps">Use My GPS Location</string>
     <string name="hint_user_severity">User Severity</string>
     <string name="sample_user_severity">Moderate visible flooding</string>
     <string name="hint_description">Description</string>

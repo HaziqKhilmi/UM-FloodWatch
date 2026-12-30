@@ -1,13 +1,14 @@
 package com.um.floodwatch;
 
 import android.Manifest;
-import android.content.Context;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.location.Location;
-import android.location.LocationManager;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
+import android.os.Build;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Base64;
@@ -23,6 +24,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -35,6 +37,7 @@ import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
@@ -52,19 +55,17 @@ public class ReportFloodActivity extends AppCompatActivity {
     private ProgressBar progressBar;
 
     private Bitmap selectedBitmap = null;
-    private double latitude = 3.1209;  // Default UM Campus coordinates
-    private double longitude = 101.6538;
+    // GPS was removed, so every report uses the UM campus centre
+    private final double latitude = 3.1209;
+    private final double longitude = 101.6538;
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
-    // Camera launcher
-    private final ActivityResultLauncher<Void> cameraLauncher =
-            registerForActivityResult(new ActivityResultContracts.TakePicturePreview(), bitmap -> {
-                if (bitmap != null) {
-                    selectedBitmap = bitmap;
-                    imagePreview.setImageBitmap(bitmap);
-                    imagePreview.setPadding(0, 0, 0, 0);
-                    imagePreview.setImageTintList(null);
+    // Camera launcher: the camera app writes the full-size photo to our file
+    private final ActivityResultLauncher<Uri> cameraLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), saved -> {
+                if (saved) {
+                    showPhoto(cameraPhotoUri());
                 }
             });
 
@@ -72,7 +73,7 @@ public class ReportFloodActivity extends AppCompatActivity {
     private final ActivityResultLauncher<String> cameraPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
                 if (isGranted) {
-                    cameraLauncher.launch(null);
+                    openCamera();
                 } else {
                     Toast.makeText(this, "Camera permission required to take photos", Toast.LENGTH_SHORT).show();
                 }
@@ -82,26 +83,18 @@ public class ReportFloodActivity extends AppCompatActivity {
     private final ActivityResultLauncher<String> galleryLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null) {
-                    try {
-                        selectedBitmap = loadDownsampledBitmap(uri, 1024, 1024);
-                        if (selectedBitmap != null) {
-                            imagePreview.setImageBitmap(selectedBitmap);
-                            imagePreview.setPadding(0, 0, 0, 0);
-                            imagePreview.setImageTintList(null);
-                        }
-                    } catch (IOException e) {
-                        Toast.makeText(this, "Failed to load image", Toast.LENGTH_SHORT).show();
-                    }
+                    showPhoto(uri);
                 }
             });
 
-    // Location permission launcher
-    private final ActivityResultLauncher<String> locationPermissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
-                if (isGranted) {
-                    fetchCurrentLocation();
+    // Gallery permission launcher
+    private final ActivityResultLauncher<String[]> galleryPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), results -> {
+                // Android 14+ may grant "selected photos" only, which is enough
+                if (results.containsValue(true)) {
+                    galleryLauncher.launch("image/*");
                 } else {
-                    Toast.makeText(this, "Location permission denied. Using default UM Campus GPS.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Gallery access is required to upload a photo", Toast.LENGTH_SHORT).show();
                 }
             });
 
@@ -153,15 +146,12 @@ public class ReportFloodActivity extends AppCompatActivity {
 
         MaterialButton btnTakePhoto = findViewById(R.id.btnTakePhoto);
         MaterialButton btnChooseGallery = findViewById(R.id.btnChooseGallery);
-        MaterialButton btnUseGps = findViewById(R.id.btnUseGps);
         MaterialButton btnSubmitReport = findViewById(R.id.btnSubmitReport);
 
         // Click Listeners
         btnTakePhoto.setOnClickListener(v -> checkCameraPermissionAndLaunch());
 
-        btnChooseGallery.setOnClickListener(v -> galleryLauncher.launch("image/*"));
-
-        btnUseGps.setOnClickListener(v -> requestLocationAndFetch());
+        btnChooseGallery.setOnClickListener(v -> checkGalleryPermissionAndLaunch());
 
         btnSubmitReport.setOnClickListener(v -> submitReport());
     }
@@ -204,43 +194,74 @@ public class ReportFloodActivity extends AppCompatActivity {
 
     private void checkCameraPermissionAndLaunch() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-            cameraLauncher.launch(null);
+            openCamera();
         } else {
             cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
         }
     }
 
-    private void requestLocationAndFetch() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                || ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-            fetchCurrentLocation();
-        } else {
-            locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION);
+    private Uri cameraPhotoUri() {
+        File file = new File(getCacheDir(), "flood_photo.jpg");
+        return FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", file);
+    }
+
+    private void openCamera() {
+        try {
+            cameraLauncher.launch(cameraPhotoUri());
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "No camera app found", Toast.LENGTH_SHORT).show();
         }
     }
 
-    private void fetchCurrentLocation() {
-        try {
-            LocationManager locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
-            if (locationManager != null) {
-                Location lastLocation = null;
-                if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-                    lastLocation = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
-                }
-                if (lastLocation == null && ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-                    lastLocation = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
-                }
-                if (lastLocation != null) {
-                    latitude = lastLocation.getLatitude();
-                    longitude = lastLocation.getLongitude();
-                    Toast.makeText(this, String.format(Locale.getDefault(), "GPS captured: %.4f, %.4f", latitude, longitude), Toast.LENGTH_SHORT).show();
-                    return;
-                }
-            }
-        } catch (Exception e) {
-            // Fall back to default location
+    private void checkGalleryPermissionAndLaunch() {
+        String[] permissions;
+        if (Build.VERSION.SDK_INT >= 34) {
+            permissions = new String[]{Manifest.permission.READ_MEDIA_IMAGES,
+                    Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED};
+        } else if (Build.VERSION.SDK_INT >= 33) {
+            permissions = new String[]{Manifest.permission.READ_MEDIA_IMAGES};
+        } else {
+            permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE};
         }
-        Toast.makeText(this, String.format(Locale.getDefault(), "Location set to UM Campus (%.4f, %.4f)", latitude, longitude), Toast.LENGTH_SHORT).show();
+
+        for (String permission : permissions) {
+            if (ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED) {
+                galleryLauncher.launch("image/*");
+                return;
+            }
+        }
+        galleryPermissionLauncher.launch(permissions);
+    }
+
+    private void showPhoto(Uri uri) {
+        try {
+            Bitmap bitmap = loadDownsampledBitmap(uri, 1024, 1024);
+            if (bitmap == null) {
+                Toast.makeText(this, "Failed to load image", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            selectedBitmap = rotateUpright(bitmap, uri);
+            imagePreview.setImageBitmap(selectedBitmap);
+            imagePreview.setPadding(0, 0, 0, 0);
+            imagePreview.setImageTintList(null);
+        } catch (IOException | SecurityException e) {
+            Toast.makeText(this, "Failed to load image", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // Phone cameras often save photos sideways and note the angle in EXIF
+    private Bitmap rotateUpright(Bitmap bitmap, Uri uri) throws IOException {
+        try (InputStream is = getContentResolver().openInputStream(uri)) {
+            int orientation = new ExifInterface(is).getAttributeInt(
+                    ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+            int degrees = orientation == ExifInterface.ORIENTATION_ROTATE_90 ? 90
+                    : orientation == ExifInterface.ORIENTATION_ROTATE_180 ? 180
+                    : orientation == ExifInterface.ORIENTATION_ROTATE_270 ? 270 : 0;
+            if (degrees == 0) return bitmap;
+            Matrix matrix = new Matrix();
+            matrix.postRotate(degrees);
+            return Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
+        }
     }
 
     public static String bitmapToBase64(Bitmap bitmap) {
