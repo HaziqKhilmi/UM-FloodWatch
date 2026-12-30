@@ -15,4 +15,7 @@
     </style>
 
     <style name="Theme.UMFloodWatch" parent="Base.Theme.UMFloodWatch" />
+
+    <!-- Add this -->
+    <style name="Theme.UMFloodWatch.Splash" parent="Theme.UMFloodWatch" />
 </resources>
