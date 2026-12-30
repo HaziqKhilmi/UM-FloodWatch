@@ -4,7 +4,7 @@ import com.google.firebase.Timestamp;
 
 public class User {
     private String userId;
-    private String name;
+    private String fullname;
     private String email;
     private String role;
     private Timestamp createdAt;
@@ -12,9 +12,9 @@ public class User {
     public User() {
     }
 
-    public User(String userId, String name, String email, String role, Timestamp createdAt) {
+    public User(String userId, String fullname, String email, String role, Timestamp createdAt) {
         this.userId = userId;
-        this.name = name;
+        this.fullname = fullname;
         this.email = email;
         this.role = role;
         this.createdAt = createdAt;
@@ -28,12 +28,12 @@ public class User {
         this.userId = userId;
     }
 
-    public String getName() {
-        return name;
+    public String getFullname() {
+        return fullname;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setFullname(String fullname) {
+        this.fullname = fullname;
     }
 
     public String getEmail() {
