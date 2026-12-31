@@ -1,9 +1,24 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/alerts_scroll" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="#0E2238">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Alerts" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/white" />
-    <TextView android:id="@+id/alerts_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Loading…" android:textColor="#C5D3E6" />
-    <LinearLayout android:id="@+id/alerts_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/alerts_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#0B1626" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="16dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Alerts" android:textSize="24sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+    <TextView android:id="@+id/unread_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:paddingHorizontal="8dp" android:textColor="#60A5FA" android:textStyle="bold" />
+    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+    <TextView android:id="@+id/mark_read" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="8dp" android:text="Mark all read" android:textColor="#3B82F6" />
 </LinearLayout>
+<EditText android:id="@+id/alerts_search" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:background="@drawable/bg_alert_card"
+    android:hint="Search alerts or locations…" android:inputType="text" android:minHeight="48dp" android:paddingHorizontal="14dp"
+    android:textColor="#FFFFFF" android:textColorHint="#7C8DA6" android:textSize="14sp" />
+<com.google.android.material.tabs.TabLayout android:id="@+id/alerts_tabs" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@android:color/transparent"
+    app:tabTextColor="#7C8DA6" app:tabSelectedTextColor="#FFFFFF" app:tabIndicatorColor="#3B82F6">
+    <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="All" />
+    <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Campus Alerts" />
+    <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My Reports" />
+</com.google.android.material.tabs.TabLayout>
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@+id/alerts_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Loading…" android:textColor="#7C8DA6" />
+        <LinearLayout android:id="@+id/alerts_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </LinearLayout>
 </ScrollView>
+</LinearLayout>
