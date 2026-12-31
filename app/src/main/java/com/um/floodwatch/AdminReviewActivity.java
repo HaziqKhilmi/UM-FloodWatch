@@ -49,8 +49,13 @@ public class AdminReviewActivity extends AppCompatActivity {
         currentStatus = doc.getString("status");
         location = doc.getString("locationName");
         ((TextView) findViewById(R.id.review_location)).setText(location);
+        String ai = doc.getString("aiSeverity");
+        Double sure = doc.getDouble("aiConfidence");
+        String aiLine = ai == null || ai.isEmpty() ? "not available"
+                : ai + (sure == null ? "" : " (" + Math.round(sure * 100) + "%)");
         ((TextView) findViewById(R.id.review_details)).setText("Status: " + currentStatus
                 + "\nReported severity: " + doc.getString("userSeverity")
+                + "\nAI estimate: " + aiLine
                 + "\nDescription: " + doc.getString("description"));
 
         String photo = doc.getString("imageBase64");

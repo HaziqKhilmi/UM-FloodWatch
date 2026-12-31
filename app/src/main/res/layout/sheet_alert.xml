@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_alert_sheet">
+<View android:layout_width="36dp" android:layout_height="4dp" android:layout_gravity="center_horizontal" android:background="#2B3F5C" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp">
+    <ImageView android:id="@+id/sheet_icon" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_alert_icon" android:padding="10dp" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+        <TextView android:id="@+id/sheet_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold" />
+        <TextView android:id="@+id/sheet_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#9FB0C7" android:textSize="13sp" />
+    </LinearLayout>
+    <TextView android:id="@+id/sheet_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textColor="#7C8DA6" android:textSize="12sp" />
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="16dp" android:background="#22344F" />
+<TextView android:id="@+id/sheet_body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#B6C4D9" android:textSize="15sp" android:lineSpacingExtra="4dp" />
+<com.google.android.material.button.MaterialButton xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/sheet_close" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="20dp" android:backgroundTint="#3B82F6" android:text="Close" android:textColor="#FFFFFF" android:textSize="15sp" app:cornerRadius="12dp" />
+</LinearLayout>
