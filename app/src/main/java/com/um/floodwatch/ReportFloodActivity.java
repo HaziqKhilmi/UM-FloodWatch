@@ -17,6 +17,7 @@ import android.widget.AutoCompleteTextView;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -55,6 +56,8 @@ public class ReportFloodActivity extends AppCompatActivity {
     private ProgressBar progressBar;
 
     private Bitmap selectedBitmap = null;
+    private String aiSeverity = "";
+    private double aiConfidence = 0.0;
     // GPS was removed, so every report uses the UM campus centre
     private final double latitude = 3.1209;
     private final double longitude = 101.6538;
@@ -241,6 +244,8 @@ public class ReportFloodActivity extends AppCompatActivity {
                 return;
             }
             selectedBitmap = rotateUpright(bitmap, uri);
+            findViewById(R.id.layoutAiEstimate).setVisibility(View.GONE);
+            runAi(selectedBitmap);
             imagePreview.setImageBitmap(selectedBitmap);
             imagePreview.setPadding(0, 0, 0, 0);
             imagePreview.setImageTintList(null);
@@ -262,6 +267,29 @@ public class ReportFloodActivity extends AppCompatActivity {
             matrix.postRotate(degrees);
             return Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
         }
+    }
+
+    private void runAi(Bitmap photo) {
+        aiSeverity = "";
+        aiConfidence = 0.0;
+        executor.execute(() -> {
+            try {
+                FloodClassifier.Result result = FloodClassifier.classify(this, photo);
+                runOnUiThread(() -> {
+                    if (photo != selectedBitmap) return; // a newer photo was chosen
+                    aiSeverity = result.severity;
+                    aiConfidence = result.confidence;
+                    TextView badge = findViewById(R.id.tvAiConfidenceBadge);
+                    badge.setText(String.format(Locale.getDefault(), "%s (%.0f%% confidence)",
+                            result.severity.equals("None") ? "No flood seen" : result.severity,
+                            result.confidence * 100));
+                    findViewById(R.id.layoutAiEstimate).setVisibility(View.VISIBLE);
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(this,
+                        "AI estimate unavailable", Toast.LENGTH_SHORT).show());
+            }
+        });
     }
 
     public static String bitmapToBase64(Bitmap bitmap) {
@@ -330,8 +358,8 @@ public class ReportFloodActivity extends AppCompatActivity {
                 report.put("longitude", longitude);     // double (e.g., 101.6538)
                 report.put("locationName", finalLocationName);
                 report.put("userSeverity", finalUserSeverity); // "Low", "Moderate", or "Severe"
-                report.put("aiSeverity", "");
-                report.put("aiConfidence", 0.0);
+                report.put("aiSeverity", aiSeverity);
+                report.put("aiConfidence", aiConfidence);
                 report.put("adminSeverity", "");
                 report.put("status", "Pending");
                 report.put("createdAt", FieldValue.serverTimestamp());
