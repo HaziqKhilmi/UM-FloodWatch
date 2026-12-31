@@ -45,7 +45,7 @@ dependencies {
     implementation("com.google.android.gms:play-services-maps:20.1.0")
     // FW-20: runs the TensorFlow Lite model on the phone
     implementation("org.tensorflow:tensorflow-lite:2.3.0")
-
+=
     // Firebase products for UM FloodWatch (no version numbers needed)
     implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
 
