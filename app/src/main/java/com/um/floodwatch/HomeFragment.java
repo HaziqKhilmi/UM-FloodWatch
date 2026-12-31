@@ -34,6 +34,7 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         loadWeather(view);
+        loadGreeting(view);
         listenForUpdates(view);
         view.findViewById(R.id.bell_button).setOnClickListener(v -> {
             BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
@@ -52,6 +53,18 @@ public class HomeFragment extends Fragment {
             return insets;
         });
         ViewCompat.requestApplyInsets(scroll);
+    }
+
+    private void loadGreeting(View view) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) return;
+        FirebaseFirestore.getInstance().collection("users").document(user.getUid()).get()
+                .addOnSuccessListener(doc -> {
+                    String name = doc.getString("fullName");
+                    if (name != null && !name.trim().isEmpty()) {
+                        setText(view, R.id.greeting, "Hi, " + name.trim().split("\\s+")[0]);
+                    }
+                });
     }
 
     private void showAccount() {
@@ -80,6 +93,10 @@ public class HomeFragment extends Fragment {
                     if (snapshot == null) return;
                     view.findViewById(R.id.incident_badge)
                             .setVisibility(snapshot.isEmpty() ? View.GONE : View.VISIBLE);
+                    view.findViewById(R.id.incident_body)
+                            .setVisibility(snapshot.isEmpty() ? View.GONE : View.VISIBLE);
+                    TextView title = view.findViewById(R.id.incident_title);
+                    title.setTextColor(snapshot.isEmpty() ? 0xFFAEBBCD : 0xFFFFFFFF);
                     if (snapshot.isEmpty()) {
                         setText(view, R.id.incident_title, "No verified incidents");
                         setText(view, R.id.incident_body, "");
@@ -97,8 +114,14 @@ public class HomeFragment extends Fragment {
             if (snapshot == null) return;
             java.util.List<DocumentSnapshot> alerts =
                     AlertsFragment.newestFirst(snapshot.getDocuments());
+            int visible = alerts.isEmpty() ? View.GONE : View.VISIBLE;
+            view.findViewById(R.id.bell_dot).setVisibility(visible);
+            view.findViewById(R.id.alert_body).setVisibility(visible);
             setText(view, R.id.alert_text, alerts.isEmpty() ? "No active alerts"
-                    : alerts.get(0).getString("title") + "\n" + alerts.get(0).getString("message"));
+                    : alerts.get(0).getString("title"));
+            if (!alerts.isEmpty()) {
+                setText(view, R.id.alert_body, alerts.get(0).getString("message"));
+            }
         }));
     }
 
@@ -144,7 +167,7 @@ public class HomeFragment extends Fragment {
             JSONObject now = json.getJSONObject("current");
             JSONObject hourly = json.getJSONObject("hourly");
             int code = now.getInt("weather_code");
-            setText(view, R.id.temp, Math.round(now.getDouble("temperature_2m")) + "°C");
+            setText(view, R.id.temp, Math.round(now.getDouble("temperature_2m")) + "");
             setText(view, R.id.condition, label(code));
             setIcon(view, R.id.big_icon, code);
             setText(view, R.id.rain, hourly.getJSONArray("precipitation_probability").getInt(0) + "%");
