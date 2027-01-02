@@ -15,7 +15,15 @@
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Welcome back" android:textSize="14sp" android:textColor="#AEBBCD" />
 </LinearLayout>
 <FrameLayout android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="8dp">
-<ImageButton android:layout_width="44dp" android:layout_height="44dp" android:id="@+id/bell_button" android:background="@drawable/bg_home_circle" android:src="@drawable/ic_alerts" android:contentDescription="Alerts" app:tint="#FFFFFF" />
+
+    <ImageButton
+        android:id="@+id/bell_button"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_home_circle"
+        android:contentDescription="Alerts"
+        android:src="@drawable/ic_alerts"
+        app:tint="#FFFFFF" />
 <View android:layout_width="8dp" android:layout_height="8dp" android:id="@+id/bell_dot" android:background="@drawable/bg_dot" android:layout_gravity="top|end" android:layout_marginTop="11dp" android:layout_marginEnd="10dp" android:elevation="4dp" android:visibility="gone" />
 </FrameLayout>
 
