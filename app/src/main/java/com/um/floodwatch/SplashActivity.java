@@ -24,7 +24,7 @@ public class SplashActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        handler.postDelayed(next, 1200);
+        handler.postDelayed(next, 2300);
     }
 
     @Override

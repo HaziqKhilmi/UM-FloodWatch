@@ -48,7 +48,7 @@ public class DropFillView extends View {
         float left = (getWidth() - width) / 2;
         float top = (getHeight() - height) / 2;
         RectF area = new RectF(left, top, left + width, top + height);
-        float progress = (float) animator.getAnimatedValue();
+        float progress = animator.getAnimatedFraction(); // 0 during the start delay, never null
         if (progress <= 0) return;
         full.setAlpha((int) (255 * Math.min(1f, progress / 0.35f)));
         float wave = height * 0.04f * (1 - progress); // settles when full
